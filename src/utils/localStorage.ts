@@ -1,14 +1,7 @@
-// utils/localStorage.ts
-
 import { CURRENT_USER_KEY, STORAGE_KEY } from "../constants/Board";
 import type { User } from "../types/Auth";
 import type { Task } from "../types/Task";
 
-
-/**
- * Guarda las tareas en LocalStorage
- * @param tasks - Array de tareas a guardar
- */
 export const saveTasks = (tasks: Task[]): void => {
   try {
     const serialized = JSON.stringify(tasks);
@@ -18,10 +11,6 @@ export const saveTasks = (tasks: Task[]): void => {
   }
 };
 
-/**
- * Obtiene las tareas desde LocalStorage
- * @returns Array de tareas o array vacío si no hay datos
- */
 export const loadTasks = (): Task[] => {
   try {
     const serialized = localStorage.getItem(STORAGE_KEY);
@@ -38,10 +27,6 @@ export const loadTasks = (): Task[] => {
   }
 };
 
-/**
- * Guarda el usuario actual en LocalStorage
- * @param user - Usuario a guardar como usuario activo
- */
 export const saveCurrentUser = (user: User): void => {
   try {
     const serialized = JSON.stringify(user);
@@ -51,10 +36,6 @@ export const saveCurrentUser = (user: User): void => {
   }
 };
 
-/**
- * Obtiene el usuario actual desde LocalStorage
- * @returns Usuario actual o null si no hay usuario seleccionado
- */
 export const loadCurrentUser = (): User | null => {
   try {
     const serialized = localStorage.getItem(CURRENT_USER_KEY);
@@ -70,10 +51,6 @@ export const loadCurrentUser = (): User | null => {
   }
 };
 
-/**
- * Limpia el usuario actual de LocalStorage
- * Útil para implementar "logout" o cambio de usuario
- */
 export const clearCurrentUser = (): void => {
   try {
     localStorage.removeItem(CURRENT_USER_KEY);
@@ -82,10 +59,6 @@ export const clearCurrentUser = (): void => {
   }
 };
 
-/**
- * Limpia todas las tareas de LocalStorage
- * Útil para resetear el tablero
- */
 export const clearAllTasks = (): void => {
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -94,11 +67,6 @@ export const clearAllTasks = (): void => {
   }
 };
 
-/**
- * Agrega una nueva tarea al LocalStorage
- * @param task - Tarea a agregar
- * @returns Array actualizado de tareas
- */
 export const addTask = (task: Task): Task[] => {
   const tasks = loadTasks();
   const updatedTasks = [...tasks, task];
@@ -106,12 +74,6 @@ export const addTask = (task: Task): Task[] => {
   return updatedTasks;
 };
 
-/**
- * Actualiza una tarea existente en LocalStorage
- * @param taskId - ID de la tarea a actualizar
- * @param updates - Objeto con los campos a actualizar
- * @returns Array actualizado de tareas
- */
 export const updateTask = (taskId: string, updates: Partial<Task>): Task[] => {
   const tasks = loadTasks();
   const updatedTasks = tasks.map((task) =>
@@ -123,11 +85,6 @@ export const updateTask = (taskId: string, updates: Partial<Task>): Task[] => {
   return updatedTasks;
 };
 
-/**
- * Elimina una tarea del LocalStorage
- * @param taskId - ID de la tarea a eliminar
- * @returns Array actualizado de tareas
- */
 export const deleteTask = (taskId: string): Task[] => {
   const tasks = loadTasks();
   const updatedTasks = tasks.filter((task) => task.id !== taskId);
@@ -135,11 +92,6 @@ export const deleteTask = (taskId: string): Task[] => {
   return updatedTasks;
 };
 
-/**
- * Genera un ID único para nuevas tareas
- * Usa timestamp + random para evitar colisiones
- * @returns String único que puede usarse como ID
- */
 export const generateTaskId = (): string => {
   return `task_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 };
